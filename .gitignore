@@ -1,0 +1,8 @@
+.env
+data/
+node_modules/
+.DS_Store
+PROOF.md
+webhook-proof.html
+webhook-proof.png
+scripts/create_webhook_proof_image.py

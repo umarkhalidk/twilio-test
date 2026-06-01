@@ -1,0 +1,7 @@
+.env
+data/
+node_modules/
+webhook-proof.html
+webhook-proof.png
+PROOF.md
+scripts/create_webhook_proof_image.py

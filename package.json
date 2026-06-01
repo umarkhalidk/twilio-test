@@ -1,0 +1,13 @@
+{
+  "name": "twilio-voice-test-task",
+  "version": "1.0.0",
+  "description": "Twilio Programmable Voice IVR for forwarding calls or recording voicemail.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
