@@ -75,6 +75,7 @@ TWILIO_SAY_LANGUAGE=en-US
 ```
 
 Do not set `PORT` manually unless you intentionally configure a custom Railway port.
+Do not set `HOST`; the app always binds to `0.0.0.0` for Railway compatibility.
 
 `PUBLIC_BASE_URL` is optional on Railway. If it is not set, the app uses Railway's `RAILWAY_PUBLIC_DOMAIN` and automatically adds `https://`.
 

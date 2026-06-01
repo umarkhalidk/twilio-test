@@ -44,6 +44,15 @@ if (process.env.LOAD_DOTENV !== 'false') {
 const DATA_DIR = process.env.VOICEMAIL_DATA_DIR || join(__dirname, 'data');
 const VOICEMAILS_FILE = join(DATA_DIR, 'voicemails.json');
 
+function parsePort(value, fallback = 3000) {
+  const port = Number(value);
+  if (Number.isInteger(port) && port > 0 && port < 65536) {
+    return port;
+  }
+
+  return fallback;
+}
+
 function normalizeBaseUrl(value = '') {
   const trimmed = value.trim().replace(/\/$/, '');
   if (!trimmed) {
@@ -58,8 +67,8 @@ function normalizeBaseUrl(value = '') {
 }
 
 const DEFAULT_CONFIG = {
-  port: Number(process.env.PORT || 3000),
-  host: process.env.HOST || '0.0.0.0',
+  port: parsePort(process.env.PORT || 3000),
+  host: '0.0.0.0',
   publicBaseUrl: normalizeBaseUrl(process.env.PUBLIC_BASE_URL || process.env.RAILWAY_PUBLIC_DOMAIN || ''),
   forwardToNumber: process.env.FORWARD_TO_NUMBER || '',
   callerId: process.env.TWILIO_CALLER_ID || '',
